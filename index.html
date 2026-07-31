@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Loja Perfeita — Zaffari</title>
+<style>
+:root{ --g:#1D6F42;--gl:#E8F5EE;--gm:#2E9E64; --b:#1A5FA8;--bl:#EAF1FB; --tx:#5F5E5A; --bg:#F4F3EF;--bd:#DDDBD4; --w:#fff;--k:#1E1D1A; --sh:0 2px 10px rgba(0,0,0,.09);--rad:10px; --ouro:#C9971E;--prata:#8C97A0;--bronze:#A15C34; }
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--k);min-height:100vh;font-size:15px}
+header{background:var(--g);color:#fff;padding:.8rem 1.1rem;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:100}
+header h1{font-size:15px;font-weight:700} header p{font-size:11px;opacity:.75;margin-top:1px}
+.wrap{max-width:600px;margin:0 auto;padding:1rem .9rem 4rem}
+.card{background:var(--w);border-radius:var(--rad);padding:1.2rem;box-shadow:var(--sh);margin-bottom:.8rem}
+.card-step{font-size:11px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:var(--gm);margin-bottom:.4rem}
+.card h2{font-size:17px;font-weight:700;margin-bottom:.4rem}
+.card .sub{font-size:12.5px;color:var(--tx);margin-bottom:.8rem;line-height:1.4}
+label.lbl{display:block;font-size:12.5px;font-weight:600;color:var(--tx);margin-bottom:5px;margin-top:1rem}
+select, input[type=text], input[type=number]{width:100%;padding:11px;border:1.5px solid var(--bd);border-radius:7px;font-size:15px;background:var(--w);outline:none;}
+.btn{width:100%;padding:13px;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;border:none;margin-top:1rem;text-align:center}
+.btn-p{background:var(--g);color:#fff} .btn-p:disabled{background:var(--bd);cursor:not-allowed}
+.btn-sec{background:var(--bl);color:var(--b)}
+.oculto{display:none!important}
+.grupo-item{border:1.5px solid var(--bd);border-radius:8px;padding:.7rem .8rem;margin-top:.7rem}
+.grupo-item .titulo-cat{font-size:12px;font-weight:700;color:var(--g);text-transform:uppercase;letter-spacing:.5px;margin:.6rem 0 .2rem;padding-top:.4rem;border-top:1px dashed var(--bd)}
+.grupo-item .titulo-cat:first-child{border-top:none;margin-top:0;padding-top:0}
+.item-linha{margin-top:.6rem}
+.item-linha .item-label{font-size:13px;line-height:1.35;margin-bottom:5px;display:block}
+.linha-2{display:flex;gap:8px}
+.linha-2 > div{flex:1}
+.chip-check{display:flex;align-items:flex-start;gap:8px;padding:8px 4px;border-bottom:1px solid #F0EFEA;font-size:13.5px}
+.chip-check:last-child{border-bottom:none}
+.chip-check input{width:18px;height:18px;margin-top:1px;flex-shrink:0}
+.tier-ouro{color:var(--ouro);font-weight:700;font-size:11px;text-transform:uppercase;margin:.8rem 0 .2rem}
+.tier-prata{color:var(--prata);font-weight:700;font-size:11px;text-transform:uppercase;margin:.8rem 0 .2rem}
+.tier-bronze{color:var(--bronze);font-weight:700;font-size:11px;text-transform:uppercase;margin:.8rem 0 .2rem}
+.resumo-box{background:var(--gl);border-radius:8px;padding:1rem;margin-top:1rem}
+.resumo-linha{display:flex;justify-content:space-between;font-size:13.5px;padding:5px 0;border-bottom:1px solid #DCEEE2}
+.resumo-linha:last-child{border-bottom:none;font-weight:700;font-size:15px;padding-top:9px}
+.badge-seg{display:inline-block;background:var(--bl);color:var(--b);font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px;margin-top:6px}
+#status-envio{font-size:12.5px;margin-top:8px;text-align:center;font-weight:600}
+</style>
+</head>
+<body>
+
+<header>
+  <div style="font-size:22px">🐾</div>
+  <div><h1>Loja Perfeita — Zaffari</h1><p>Controle paralelo (rede não permite fotos)</p></div>
+</header>
+
+<div class="wrap">
+
+  <!-- PASSO 1 — IDENTIFICAÇÃO -->
+  <div id="step1" class="card">
+    <div class="card-step">Passo 1 de 5</div><h2>Identificação</h2>
+
+    <label class="lbl">Supervisor</label>
+    <select id="sel-sup" onchange="liberarPromotor()"><option value="">— Selecione —</option></select>
+
+    <label class="lbl">Promotor</label>
+    <select id="sel-prom" disabled onchange="liberarLoja()"><option value="">— Selecione —</option></select>
+
+    <label class="lbl">Loja</label>
+    <select id="sel-loja" disabled onchange="habilitarContinuar()"><option value="">— Selecione —</option></select>
+
+    <div id="badge-seg-wrap" class="oculto"><span class="badge-seg" id="badge-seg"></span></div>
+
+    <button class="btn btn-p" id="btn-t1" disabled onclick="irParaPasso2()">Continuar →</button>
+  </div>
+
+  <!-- PASSO 2 — ITENS PRIORITÁRIOS -->
+  <div id="step2" class="card oculto">
+    <div class="card-step">Passo 2 de 5</div><h2>Itens Prioritários</h2>
+    <p class="sub">Para cada item, informe se ele está presente na loja hoje.</p>
+    <div id="area-itens"></div>
+    <button class="btn btn-p" id="btn-t2" onclick="irParaPasso3()">Continuar →</button>
+  </div>
+
+  <!-- PASSO 3 — PARTICIPAÇÃO -->
+  <div id="step3" class="card oculto">
+    <div class="card-step">Passo 3 de 5</div><h2>Participação (Espaço no Gôndola)</h2>
+    <p class="sub">Para cada categoria, informe o total de frentes (Mars + concorrência) e quantas dessas frentes são de produtos Mars.</p>
+    <div id="area-participacao"></div>
+    <button class="btn btn-p" id="btn-t3" onclick="irParaPasso4()">Continuar →</button>
+  </div>
+
+  <!-- PASSO 4 — EXPOSIÇÕES ADICIONAIS -->
+  <div id="step4" class="card oculto">
+    <div class="card-step">Passo 4 de 5</div><h2>Exposições Adicionais</h2>
+    <p class="sub">Informe a quantidade e depois marque os tipos de exposição adicional que a loja tem hoje.</p>
+
+    <label class="lbl" style="margin-top:0">Quantas exposições adicionais a loja tem hoje?</label>
+    <select id="sel-qtd-exposicao">
+      <option value="0">Nenhuma</option>
+      <option value="1">1</option>
+      <option value="2">2</option>
+      <option value="3">3 ou mais</option>
+    </select>
+
+    <p class="sub" style="margin-top:1rem">Agora marque quais tipos ela tem (usamos isso só para saber o tier — Ouro, Prata ou Bronze):</p>
+
+    <div class="tier-ouro">Ouro</div>
+
+    <div id="exp-ouro"></div>
+    <div class="tier-prata">Prata</div>
+    <div id="exp-prata"></div>
+    <div class="tier-bronze">Bronze</div>
+    <div id="exp-bronze"></div>
+
+    <label class="lbl">Observações (opcional)</label>
+    <input type="text" id="observacoes" placeholder="Alguma observação sobre a loja?">
+
+    <button class="btn btn-p" id="btn-t4" onclick="irParaPasso5()">Ver resumo →</button>
+  </div>
+
+  <!-- PASSO 5 — RESUMO E ENVIO -->
+  <div id="step5" class="card oculto">
+    <div class="card-step">Passo 5 de 5</div><h2>Resumo da Pontuação</h2>
+    <div class="resumo-box" id="resumo-box"></div>
+    <button class="btn btn-p" id="btn-enviar" onclick="enviarDados()">Enviar Auditoria</button>
+    <button class="btn btn-sec" onclick="voltarParaEdicao()">← Corrigir respostas</button>
+    <div id="status-envio"></div>
+  </div>
+
+</div>
+
+<script>
+// ============================================================
+// CONFIGURAÇÃO — troque pela sua URL do Google Apps Script
+// ============================================================
+const APPS_SCRIPT_URL = "COLE_AQUI_A_URL_DO_SEU_APPS_SCRIPT";
+
+// ============================================================
+// DADOS: ROTEIRO DE LOJAS
+// ============================================================
+const ROTEIRO = [{"n": "ZAFFARI ZAFFARI MORUMBI", "j": "93.015.006/0053-44", "seg": "HIPER", "s": "SUPER-SPC1", "p": "SPC40"}, {"n": "ZAFFARI POMPEIA", "j": "93.015.006/0034-81", "seg": "HIPER", "s": "SUPER-SPC3", "p": "SPC27"}, {"n": "CESTTO ATACADO CESTTO - GRAVATAI", "j": "93.015.006/0058-59", "seg": "C&C", "s": "SUPER-RS", "p": "RS02"}, {"n": "ZAFFARI LOJA 4 RUA DA PRAIA", "j": "93.015.006/0007-09", "seg": "SUPER PEQUENO", "s": "SUPER-RS", "p": "RS05"}, {"n": "ZAFFARI LOJA 2 PROTASIO ALVES", "j": "93.015.006/0004-66", "seg": "HIPER", "s": "SUPER-RS", "p": "RS05"}, {"n": "ZAFFARI LOJA 11 MARECHAL FLORIANO", "j": "93.015.006/0017-80", "seg": "HIPER", "s": "SUPER-RS", "p": "RS05"}, {"n": "ZAFFARI LOJA 14 FERNANDO MACHADO", "j": "93.015.006/0019-42", "seg": "HIPER", "s": "SUPER-RS", "p": "RS05"}, {"n": "CESTTO ATACADO PROTÁSIO ALVES", "j": "93.015.006/0063-16", "seg": "C&C", "s": "SUPER-RS", "p": "RS05"}, {"n": "ZAFFARI LOJA 28 TOTAL", "j": "93.015.006/0042-91", "seg": "HIPER", "s": "SUPER-RS", "p": "RS05"}, {"n": "ZAFFARI LOJA 9_ANITA", "j": "93.015.006/0012-76", "seg": "SUPER PEQUENO", "s": "SUPER-RS", "p": "RS05"}, {"n": "ZAFFARI CARLOS GOMES", "j": "93.015.006/0050-00", "seg": "HIPER", "s": "SUPER-RS", "p": "RS05"}, {"n": "ZAFFARI MOINHOS DE VENTO", "j": "93.015.006/0060-73", "seg": "HIPER", "s": "SUPER-RS", "p": "RS05"}, {"n": "ZAFFARI LOJA 17 CAVALHADA", "j": "93.015.006/0028-33", "seg": "HIPER", "s": "SUPER-RS", "p": "RS06"}, {"n": "ZAFFARI LOJA 27 OTTO NIEMEYER", "j": "93.015.006/0039-96", "seg": "HIPER", "s": "SUPER-RS", "p": "RS06"}, {"n": "CESTTO ATACADO WENCESLAU", "j": "93.015.006/0059-30", "seg": "C&C", "s": "SUPER-RS", "p": "RS06"}, {"n": "ZAFFARI LOJA 39 HIPICA", "j": "93.015.006/0051-82", "seg": "HIPER", "s": "SUPER-RS", "p": "RS06"}, {"n": "ZAFFARI LOJA 8 IPIRANGA", "j": "93.015.006/0009-70", "seg": "HIPER", "s": "SUPER-RS", "p": "RS07"}, {"n": "BOURBON LOJA 37 TERESOPOLIS", "j": "93.015.006/0055-06", "seg": "HIPER", "s": "SUPER-RS", "p": "RS07"}, {"n": "ZAFFARI LOJA 29 IPANEMA", "j": "93.015.006/0038-05", "seg": "HIPER", "s": "SUPER-RS", "p": "RS07"}, {"n": "ZAFFARI LOJA 19 MENINO DEUS", "j": "93.015.006/0030-58", "seg": "HIPER", "s": "SUPER-RS", "p": "RS07"}, {"n": "ZAFFARI LOJA 18 LIMA E SILVA", "j": "93.015.006/0024-00", "seg": "HIPER", "s": "SUPER-RS", "p": "RS08"}, {"n": "ZAFFARI LOJA 7 CABRAL", "j": "93.015.006/0008-90", "seg": "HIPER", "s": "SUPER-RS", "p": "RS08"}, {"n": "ZAFFARI LOJA 3 FERNANDES VIEIRA", "j": "93.015.006/0015-19", "seg": "HIPER", "s": "SUPER-RS", "p": "RS08"}, {"n": "BOURBON LOJA 22 IPIRANGA", "j": "93.015.006/0032-10", "seg": "HIPER", "s": "SUPER-RS", "p": "RS08"}, {"n": "BOURBON LOJA 20 ASSIS BRASIL", "j": "93.015.006/0025-90", "seg": "HIPER", "s": "SUPER-RS", "p": "RS09"}, {"n": "ZAFFARI LOJA 16 CRISTOVAO", "j": "93.015.006/0013-57", "seg": "HIPER", "s": "SUPER-RS", "p": "RS09"}, {"n": "ZAFFARI LOJA 6 BORDINI", "j": "93.015.006/0020-86", "seg": "HIPER", "s": "SUPER-RS", "p": "RS09"}, {"n": "ZAFFARI LOJA 38 LUCAS DE OLIVEIRA", "j": "93.015.006/0056-97", "seg": "HIPER", "s": "SUPER-RS", "p": "RS09"}, {"n": "ZAFFARI LOJA 15 HIGIENOPOLIS", "j": "93.015.006/0001-13", "seg": "HIPER", "s": "SUPER-RS", "p": "RS09"}, {"n": "ZAFFARI LOJA 35 WALLIG", "j": "15.302.605/0001-04", "seg": "HIPER", "s": "SUPER-RS", "p": "RS10"}, {"n": "BOURBON LOJA 24 COUNTRY", "j": "93.015.006/0035-62", "seg": "HIPER", "s": "SUPER-RS", "p": "RS10"}, {"n": "ZAFFARI LOJA 36 BOULEVARD", "j": "93.015.006/0045-34", "seg": "HIPER", "s": "SUPER-RS", "p": "RS10"}, {"n": "ZAFFARI LOJA 26 LINDOIA", "j": "93.015.006/0057-78", "seg": "HIPER", "s": "SUPER-RS", "p": "RS10"}, {"n": "ZAFFARI LOJA 5 CENTER LAR", "j": "93.015.006/0005-47", "seg": "HIPER", "s": "SUPER-RS", "p": "RS11"}, {"n": "BOURBON LOJA 31 SAO LEOPOLDO", "j": "93.015.006/0043-72", "seg": "HIPER", "s": "SUPER-RS", "p": "RS13"}, {"n": "CESTTO VIAMÃO", "j": "93.015.006/0068-20", "seg": "C&C", "s": "SUPER-RS", "p": "RS14"}, {"n": "BOURBON LOJA 30 NOVO HAMBURGO", "j": "93.015.006/0037-24", "seg": "HIPER", "s": "SUPER-RS", "p": "RS16"}, {"n": "BOURBON LOJA 12 CANOAS", "j": "93.015.006/0018-61", "seg": "HIPER", "s": "SUPER-RS", "p": "RS17"}, {"n": "BOURBON LOJA 42 CANOAS", "j": "93.015.006/0054-25", "seg": "HIPER", "s": "SUPER-RS", "p": "RS18"}, {"n": "ZAFFARI LOJA 10_PASSO FUNDO", "j": "93.015.006/0016-08", "seg": "SUPER PEQUENO", "s": "SUPER-RS", "p": "RS19"}, {"n": "BOURBON LOJA 21 PASSO FUNDO", "j": "93.015.006/0029-14", "seg": "HIPER", "s": "SUPER-RS", "p": "RS19"}, {"n": "ZAFFARI LOJA 34 EXPOSICAO", "j": "93.015.006/0041-00", "seg": "HIPER", "s": "SUPER-RS", "p": "RS20"}, {"n": "ZAFFARI LOJA 33 SINIMBU", "j": "93.015.006/0044-53", "seg": "HIPER", "s": "SUPER-RS", "p": "RS20"}, {"n": "ZAFFARI LOJA 35 SAN PELLEGRINO", "j": "93.015.006/0052-63", "seg": "SUPER PEQUENO", "s": "SUPER-RS", "p": "RS20"}, {"n": "ZAFFARI LOJA 32 CENTRO", "j": "93.015.006/0040-20", "seg": "SUPER PEQUENO", "s": "SUPER-RS", "p": "RS20"}];
+
+// ============================================================
+// DADOS: CATÁLOGO DE ITENS PRIORITÁRIOS POR GRUPO DE SEGMENTAÇÃO
+// grupo "CC" = segmentação C&C | grupo "OUTRAS" = Super Pequeno / Super Grande / Hiper
+// ============================================================
+const ITENS = {"CC": {"cao": {"petisco": [{"id": "cp1", "tipo": "unico", "label": "Pedigree Dentastix Raças Médias C7 180g"}, {"id": "cp2", "tipo": "unico", "label": "Pedigree Biscrok Multi 500g"}], "sache": [{"id": "cs1", "tipo": "unico", "label": "Champ Adulto Carne 85g"}, {"id": "cs2", "tipo": "or", "label": "Ao menos UM sachê Pedigree Raças Pequenas 100g (Carne / Cordeiro / Frango) OU Multipack L9P7 ou L5P4 Pequenas (carne/frango/cordeiro) OU Multipack L9P7 ou L5P4 Raças Médias (carne/frango) 100g"}, {"id": "cs3", "tipo": "unico", "label": "Pedigree Filhote Carne ao Molho 100g"}], "seco": [{"id": "cse1", "tipo": "unico", "label": "Champ Adulto Carne e Cereais 18kg"}, {"id": "cse2", "tipo": "unico", "label": "Pedigree Adulto Raças Pequenas 2,7kg"}, {"id": "cse3", "tipo": "unico", "label": "Pedigree Filhotes 2,7kg"}, {"id": "cse4", "tipo": "unico", "label": "Pedigree Adulto Raças Pequenas 900g"}]}, "gato": {"petisco": [{"id": "gp1", "tipo": "unico", "label": "Dreamies Carne 40g"}, {"id": "gp2", "tipo": "or", "label": "Dreamies Carne 80g OU Dreamies Salmão 80g"}], "sache": [{"id": "gs1", "tipo": "or", "label": "Kitekat Sachê Adulto Carne ao Molho 70g OU Kitekat Sachê Adulto Peixe 70g"}, {"id": "gs2", "tipo": "or", "label": "Ao menos UM Whiskas Adulto 85g (Carne / Frango / Atum) OU Multipack L9P7/L5P4 Adulto (carne/frango/salmão) OU Multipack L9P7/L5P4 Castrado (carne/peixe)"}, {"id": "gs3", "tipo": "unico", "label": "Whiskas Filhote Carne ao Molho 85g"}], "seco": [{"id": "gse1", "tipo": "or", "label": "Whiskas Adulto Carne 2,7kg OU Whiskas Adulto Castrado Carne 2,7kg"}, {"id": "gse2", "tipo": "or", "label": "Whiskas Adulto Carne 900g OU Whiskas Adulto Castrado Carne 900g"}]}}, "OUTRAS": {"cao": {"petisco": [{"id": "cp1", "tipo": "or", "label": "Pedigree Dentastix Raças Médias 3 sticks 77g OU Pedigree Dentastix Raças Grandes 7 sticks 270g"}, {"id": "cp2", "tipo": "unico", "label": "Pedigree Raças Médias 7 sticks 180g"}, {"id": "cp3", "tipo": "or", "label": "Pedigree Biscrok Multi 500g OU Pedigree Biscrok Adulto Raças Pequenas 500g"}], "sache": [{"id": "cs1", "tipo": "unico", "label": "Champ Adulto Carne 85g"}, {"id": "cs2", "tipo": "or", "label": "Ao menos UM sachê Pedigree Raças Pequenas 100g (Carne / Cordeiro / Frango) OU Multipack L9P7 ou L5P4 Pequenas (carne/frango/cordeiro)"}, {"id": "cs3", "tipo": "unico", "label": "Pedigree Filhote Carne ao Molho 100g"}, {"id": "cs4", "tipo": "or", "label": "Pedigree Raças Médias Carne ao Molho 100g OU Multipack L9P7/L5P4 Raças Médias Adulto (carne/frango) 100g"}], "seco": [{"id": "cse1", "tipo": "unico", "label": "Pedigree Adulto Raças Pequenas 2,7kg"}, {"id": "cse2", "tipo": "unico", "label": "Pedigree Filhote 900g"}, {"id": "cse3", "tipo": "unico", "label": "Pedigree Adulto Raças Pequenas 900g"}, {"id": "cse4", "tipo": "or", "label": "Pedigree Nutrição Essencial Adulto OU Ao Leite 900g"}]}, "gato": {"petisco": [{"id": "gp1", "tipo": "or", "label": "Dreamies Carne 40g OU Dreamies Frango 40g OU Dreamies Carne 80g"}], "sache": [{"id": "gs1", "tipo": "or", "label": "Kitekat Sachê Adulto Carne ao Molho 70g OU Kitekat Sachê Adulto Peixe 70g"}, {"id": "gs2", "tipo": "or", "label": "Ao menos UM Whiskas Adulto 85g (Carne / Frango / Atum) OU Multipack L9P7/L5P4 Adulto (carne/frango/salmão) 85g"}, {"id": "gs3", "tipo": "unico", "label": "Whiskas Filhote Carne ao Molho 85g"}, {"id": "gs4", "tipo": "or", "label": "Whiskas Adulto Castrado Carne 85g OU Multipack L9P7/L5P4 Castrado (carne/peixe) 85g"}], "seco": [{"id": "gse1", "tipo": "or", "label": "Whiskas Adulto Carne 2,7kg OU Whiskas Adulto Castrado Carne 2,7kg"}, {"id": "gse2", "tipo": "or", "label": "Whiskas Adulto Carne 900g OU Whiskas Adulto Peixe 900g"}, {"id": "gse3", "tipo": "unico", "label": "Whiskas Filhote Carne 900g"}, {"id": "gse4", "tipo": "unico", "label": "Whiskas Adulto Castrado Carne 900g"}]}}};
+
+// ============================================================
+// DADOS: METAS DE PARTICIPAÇÃO POR SEGMENTAÇÃO
+// ============================================================
+const METAS = {"C&C": {"caoPet": 0.45, "caoSac": 0.65, "caoSec": 0.45, "gatoPet": 0.75, "gatoSac": 0.55, "gatoSec": 0.5}, "SUPER PEQUENO": {"caoPet": 0.5, "caoSac": 0.7, "caoSec": 0.5, "gatoPet": 0.8, "gatoSac": 0.65, "gatoSec": 0.5}, "HIPER": {"caoPet": 0.55, "caoSac": 0.65, "caoSec": 0.5, "gatoPet": 0.7, "gatoSac": 0.55, "gatoSec": 0.55}};
+
+const CATEGORIAS_PARTICIPACAO = [
+  {key:"caoPet",  especie:"cao",  cat:"petisco", label:"Cão — Petisco",  pontos:6},
+  {key:"caoSac",  especie:"cao",  cat:"sache",   label:"Cão — Sachê",    pontos:6},
+  {key:"caoSec",  especie:"cao",  cat:"seco",    label:"Cão — Ração Seca", pontos:3},
+  {key:"gatoPet", especie:"gato", cat:"petisco", label:"Gato — Petisco", pontos:6},
+  {key:"gatoSac", especie:"gato", cat:"sache",   label:"Gato — Sachê",   pontos:6},
+  {key:"gatoSec", especie:"gato", cat:"seco",    label:"Gato — Ração Seca", pontos:3},
+];
+
+const EXPOSICOES = {
+  ouro:   ["Ponta de Gôndola","Ilha","Sobrecito","4Way","Backlight","Checkout","Sidekick","Guerrilha","Gravitacional"],
+  prata:  ["Meio Sobrecito","Orelha","Baleiro"],
+  bronze: ["Berço","Clipstrip","Carrossel","Teado"],
+};
+
+let grupoAtual = null;     // "CC" ou "OUTRAS"
+let segAtual = null;       // texto da segmentação da loja (C&C / SUPER PEQUENO / HIPER / SUPER GRANDE)
+let ultimaPontuacao = null;
+
+// ------------------------------------------------------------
+// PASSO 1 — Supervisor > Promotor > Loja
+// ------------------------------------------------------------
+window.addEventListener('DOMContentLoaded', popularSupervisores);
+
+function popularSupervisores() {
+  const select = document.getElementById('sel-sup');
+  const sups = [...new Set(ROTEIRO.map(item => item.s))].sort();
+  sups.forEach(s => { const op = document.createElement('option'); op.value = s; op.text = s; select.appendChild(op); });
+}
+
+function liberarPromotor() {
+  const supSel = document.getElementById('sel-sup').value;
+  const promSelect = document.getElementById('sel-prom');
+  promSelect.innerHTML = '<option value="">— Selecione —</option>';
+  promSelect.disabled = true;
+  resetLoja();
+  if(!supSel) return;
+  const filtrados = ROTEIRO.filter(item => item.s === supSel);
+  const promotores = [...new Set(filtrados.map(item => item.p))].sort();
+  promotores.forEach(p => { const op = document.createElement('option'); op.value = p; op.text = p; promSelect.appendChild(op); });
+  promSelect.disabled = false;
+}
+
+function resetLoja(){
+  const lojaSelect = document.getElementById('sel-loja');
+  lojaSelect.innerHTML = '<option value="">— Selecione —</option>';
+  lojaSelect.disabled = true;
+  document.getElementById('btn-t1').disabled = true;
+  document.getElementById('badge-seg-wrap').classList.add('oculto');
+}
+
+function liberarLoja() {
+  const supSel = document.getElementById('sel-sup').value;
+  const promSel = document.getElementById('sel-prom').value;
+  resetLoja();
+  const lojaSelect = document.getElementById('sel-loja');
+  if(!promSel) return;
+  const filtrados = ROTEIRO.filter(item => item.s === supSel && item.p === promSel);
+  filtrados.forEach((item, i) => { const op = document.createElement('option'); op.value = i; op.text = item.n; lojaSelect.appendChild(op); });
+  lojaSelect.disabled = false;
+  lojaSelect.dataset.opcoes = JSON.stringify(filtrados);
+}
+
+function habilitarContinuar() {
+  const lojaSelect = document.getElementById('sel-loja');
+  const ok = lojaSelect.value !== "";
+  document.getElementById('btn-t1').disabled = !ok;
+  const wrap = document.getElementById('badge-seg-wrap');
+  if(ok){
+    const opcoes = JSON.parse(lojaSelect.dataset.opcoes);
+    const loja = opcoes[lojaSelect.value];
+    segAtual = loja.seg;
+    document.getElementById('badge-seg').innerText = "Segmentação: " + loja.seg;
+    wrap.classList.remove('oculto');
+  } else {
+    wrap.classList.add('oculto');
+  }
+}
+
+function lojaSelecionada(){
+  const lojaSelect = document.getElementById('sel-loja');
+  const opcoes = JSON.parse(lojaSelect.dataset.opcoes);
+  return opcoes[lojaSelect.value];
+}
+
+function irParaPasso2() {
+  const loja = lojaSelecionada();
+  grupoAtual = (loja.seg === "C&C") ? "CC" : "OUTRAS";
+  montarPasso2();
+  document.getElementById('step1').classList.add('oculto');
+  document.getElementById('step2').classList.remove('oculto');
+}
+
+// ------------------------------------------------------------
+// PASSO 2 — Itens prioritários (dinâmico conforme grupo de segmentação)
+// ------------------------------------------------------------
+const NOMES_CAT = {petisco:"Petisco", sache:"Sachê", seco:"Ração Seca"};
+
+function montarPasso2(){
+  const dados = ITENS[grupoAtual];
+  const area = document.getElementById('area-itens');
+  area.innerHTML = "";
+
+  ["cao","gato"].forEach(especie => {
+    const box = document.createElement('div');
+    box.className = "grupo-item";
+    const tituloEspecie = document.createElement('div');
+    tituloEspecie.style = "font-weight:700;font-size:14px;color:var(--k)";
+    tituloEspecie.innerText = especie === "cao" ? "🐶 Cão" : "🐱 Gato";
+    box.appendChild(tituloEspecie);
+
+    ["petisco","sache","seco"].forEach(cat => {
+      const slots = dados[especie][cat];
+      if(!slots || !slots.length) return;
+      const h = document.createElement('div');
+      h.className = "titulo-cat";
+      h.innerText = NOMES_CAT[cat];
+      box.appendChild(h);
+
+      slots.forEach(slot => {
+        const linha = document.createElement('div');
+        linha.className = "item-linha";
+        const id = `it_${especie}_${cat}_${slot.id}`;
+        linha.innerHTML = `
+          <label class="item-label" for="${id}">${slot.label}</label>
+          <select id="${id}" data-especie="${especie}">
+            <option value="">— Selecione —</option>
+            <option value="sim">Sim, tem</option>
+            <option value="nao">Não tem</option>
+          </select>`;
+        box.appendChild(linha);
+      });
+    });
+    area.appendChild(box);
+  });
+}
+
+function irParaPasso3(){
+  if(!todosItensRespondidos()){
+    alert("Responda todos os itens prioritários antes de continuar.");
+    return;
+  }
+  montarPasso3();
+  document.getElementById('step2').classList.add('oculto');
+  document.getElementById('step3').classList.remove('oculto');
+}
+
+function todosItensRespondidos(){
+  const selects = document.querySelectorAll('#area-itens select');
+  return [...selects].every(s => s.value !== "");
+}
+
+// ------------------------------------------------------------
+// PASSO 3 — Participação
+// ------------------------------------------------------------
+function montarPasso3(){
+  const metas = METAS[segAtual] || METAS["HIPER"];
+  const area = document.getElementById('area-participacao');
+  area.innerHTML = "";
+  CATEGORIAS_PARTICIPACAO.forEach(c => {
+    const metaPct = Math.round(metas[c.key]*100);
+    const div = document.createElement('div');
+    div.className = "grupo-item";
+    div.innerHTML = `
+      <div style="font-weight:700;font-size:13.5px">${c.label} <span style="font-weight:400;color:var(--tx);font-size:12px">(meta: ${metaPct}% de espaço Mars — vale ${c.pontos} pts)</span></div>
+      <div class="linha-2">
+        <div>
+          <label class="lbl" style="margin-top:.5rem">Total de frentes</label>
+          <input type="number" min="0" step="1" id="part_${c.key}_total" oninput="return false" onkeydown="return true">
+        </div>
+        <div>
+          <label class="lbl" style="margin-top:.5rem">Frentes Mars</label>
+          <input type="number" min="0" step="1" id="part_${c.key}_mars">
+        </div>
+      </div>`;
+    area.appendChild(div);
+  });
+}
+
+function irParaPasso4(){
+  if(!todaParticipacaoRespondida()){
+    alert("Preencha o total de frentes e as frentes Mars de todas as categorias.");
+    return;
+  }
+  montarPasso4();
+  document.getElementById('step3').classList.add('oculto');
+  document.getElementById('step4').classList.remove('oculto');
+}
+
+function todaParticipacaoRespondida(){
+  return CATEGORIAS_PARTICIPACAO.every(c => {
+    const total = document.getElementById(`part_${c.key}_total`).value;
+    const mars = document.getElementById(`part_${c.key}_mars`).value;
+    return total !== "" && mars !== "";
+  });
+}
+
+// ------------------------------------------------------------
+// PASSO 4 — Exposições adicionais
+// ------------------------------------------------------------
+function montarPasso4(){
+  ["ouro","prata","bronze"].forEach(tier => {
+    const cont = document.getElementById(`exp-${tier}`);
+    cont.innerHTML = "";
+    EXPOSICOES[tier].forEach((nome, i) => {
+      const id = `exp_${tier}_${i}`;
+      const row = document.createElement('label');
+      row.className = "chip-check";
+      row.setAttribute('for', id);
+      row.innerHTML = `<input type="checkbox" id="${id}" data-tier="${tier}"> <span>${nome}</span>`;
+      cont.appendChild(row);
+    });
+  });
+}
+
+function irParaPasso5(){
+  ultimaPontuacao = calcularPontuacao();
+  montarResumo(ultimaPontuacao);
+  document.getElementById('step4').classList.add('oculto');
+  document.getElementById('step5').classList.remove('oculto');
+}
+
+function voltarParaEdicao(){
+  document.getElementById('step5').classList.add('oculto');
+  document.getElementById('step2').classList.remove('oculto');
+}
+
+// ------------------------------------------------------------
+// CÁLCULO DA PONTUAÇÃO
+// ------------------------------------------------------------
+function calcularPontuacao(){
+  // ---- Pilar 1: Itens Prioritários (40 pts: 20 cão + 20 gato) ----
+  const dados = ITENS[grupoAtual];
+  const detalheItens = {};
+  let cheiosCao = 0, totalCao = 0, cheiosGato = 0, totalGato = 0;
+
+  ["cao","gato"].forEach(especie => {
+    ["petisco","sache","seco"].forEach(cat => {
+      const slots = dados[especie][cat] || [];
+      slots.forEach(slot => {
+        const id = `it_${especie}_${cat}_${slot.id}`;
+        const val = document.getElementById(id).value; // "sim" | "nao"
+        detalheItens[id] = val;
+        if(especie === "cao"){ totalCao++; if(val === "sim") cheiosCao++; }
+        else { totalGato++; if(val === "sim") cheiosGato++; }
+      });
+    });
+  });
+
+  function pontosPorFaixa(cheios, total){
+    if(total === 0) return 0;
+    const pct = cheios/total;
+    if(pct >= 1) return 20;
+    if(pct >= 0.5) return 10;
+    return 0;
+  }
+  const pontosCao = pontosPorFaixa(cheiosCao, totalCao);
+  const pontosGato = pontosPorFaixa(cheiosGato, totalGato);
+  const pilar1 = pontosCao + pontosGato;
+
+  // ---- Pilar 2: Exposições Adicionais (máx 30 pts) ----
+  const marcados = {ouro:[], prata:[], bronze:[]};
+  ["ouro","prata","bronze"].forEach(tier => {
+    EXPOSICOES[tier].forEach((nome, i) => {
+      const el = document.getElementById(`exp_${tier}_${i}`);
+      if(el && el.checked) marcados[tier].push(nome);
+    });
+  });
+  // Quantidade vem de uma pergunta direta ao promotor, não da contagem de checkboxes
+  const qtdExposicoes = parseInt(document.getElementById('sel-qtd-exposicao').value, 10) || 0;
+  const temAlguma = qtdExposicoes > 0;
+  let tierPontos = 0;
+  if(marcados.ouro.length) tierPontos = 13;
+  else if(marcados.prata.length) tierPontos = 9;
+  else if(marcados.bronze.length) tierPontos = 5;
+  let qtdPontos = 0;
+  if(qtdExposicoes >= 3) qtdPontos = 7;
+  else if(qtdExposicoes === 2) qtdPontos = 5;
+  else if(qtdExposicoes === 1) qtdPontos = 3;
+  const pilar2 = (temAlguma ? 10 : 0) + tierPontos + qtdPontos;
+
+  // ---- Pilar 3: Participação (máx 30 pts) ----
+  const metas = METAS[segAtual] || METAS["HIPER"];
+  const detalheParticipacao = {};
+  let pilar3 = 0;
+  CATEGORIAS_PARTICIPACAO.forEach(c => {
+    const total = parseFloat(document.getElementById(`part_${c.key}_total`).value) || 0;
+    const mars = parseFloat(document.getElementById(`part_${c.key}_mars`).value) || 0;
+    const pct = total > 0 ? (mars/total) : 0;
+    const atingiu = total > 0 && pct >= metas[c.key];
+    if(atingiu) pilar3 += c.pontos;
+    detalheParticipacao[c.key] = {total, mars, pctAtingido: Math.round(pct*100), metaPct: Math.round(metas[c.key]*100), atingiu};
+  });
+
+  const totalGeral = pilar1 + pilar2 + pilar3;
+
+  return {
+    pilar1, pontosCao, pontosGato, cheiosCao, totalCao, cheiosGato, totalGato, detalheItens,
+    pilar2, marcados, qtdExposicoes, tierPontos, qtdPontos,
+    pilar3, detalheParticipacao,
+    totalGeral
+  };
+}
+
+function montarResumo(p){
+  const box = document.getElementById('resumo-box');
+  box.innerHTML = `
+    <div class="resumo-linha"><span>Itens Prioritários — Cão</span><span>${p.pontosCao} / 20</span></div>
+    <div class="resumo-linha"><span>Itens Prioritários — Gato</span><span>${p.pontosGato} / 20</span></div>
+    <div class="resumo-linha"><span>Exposições Adicionais</span><span>${p.pilar2} / 30</span></div>
+    <div class="resumo-linha"><span>Participação</span><span>${p.pilar3} / 30</span></div>
+    <div class="resumo-linha"><span>PONTUAÇÃO TOTAL</span><span>${p.totalGeral} / 100</span></div>
+  `;
+}
+
+// ------------------------------------------------------------
+// ENVIO PARA O GOOGLE SHEETS (via Apps Script)
+// ------------------------------------------------------------
+function enviarDados(){
+  if(APPS_SCRIPT_URL.indexOf("COLE_AQUI") !== -1){
+    alert("Configure a URL do Apps Script no código (APPS_SCRIPT_URL) antes de usar.");
+    return;
+  }
+  const btn = document.getElementById('btn-enviar');
+  btn.disabled = true;
+  btn.innerText = "Enviando... não feche a página!";
+  document.getElementById('status-envio').innerText = "";
+
+  const loja = lojaSelecionada();
+  const p = ultimaPontuacao || calcularPontuacao();
+
+  const payload = {
+    dataHora: new Date().toLocaleString("pt-BR"),
+    supervisor: document.getElementById('sel-sup').value,
+    promotor: document.getElementById('sel-prom').value,
+    loja: loja.n,
+    cnpj: loja.j,
+    segmentacao: loja.seg,
+    observacoes: document.getElementById('observacoes').value || "",
+
+    pontosItensCao: p.pontosCao,
+    pontosItensGato: p.pontosGato,
+    pontosExposicoes: p.pilar2,
+    pontosParticipacao: p.pilar3,
+    pontuacaoTotal: p.totalGeral,
+
+    detalheItens: JSON.stringify(p.detalheItens),
+    exposicoesMarcadas: JSON.stringify(p.marcados),
+    detalheParticipacao: JSON.stringify(p.detalheParticipacao),
+  };
+
+  fetch(APPS_SCRIPT_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain" },
+    body: JSON.stringify(payload)
+  })
+  .then(res => res.json())
+  .then(data => {
+    if(data.status === "success"){
+      document.getElementById('status-envio').style.color = "#155724";
+      document.getElementById('status-envio').innerText = "✅ Auditoria enviada com sucesso!";
+      setTimeout(() => window.location.reload(), 1800);
+    } else {
+      throw new Error("resposta sem sucesso");
+    }
+  })
+  .catch(() => {
+    document.getElementById('status-envio').style.color = "#721c24";
+    document.getElementById('status-envio').innerText = "⚠️ Erro ao enviar. Verifique sua internet e tente novamente.";
+    btn.disabled = false;
+    btn.innerText = "Enviar Auditoria";
+  });
+}
+</script>
+</body>
+</html>
